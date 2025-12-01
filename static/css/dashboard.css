@@ -1,0 +1,38 @@
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-card {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+}
+
+.task-list {
+    margin-top: 1.5rem;
+}
+
+.task-row {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-row:last-child {
+    border-bottom: none;
+}
+
+.task-title {
+    font-weight: 600;
+}
+
+.task-meta {
+    font-size: 0.85rem;
+    color: #666;
+}

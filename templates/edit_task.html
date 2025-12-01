@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Edit Task - Study Planner{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-7">
+
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+      <h2 class="fw-bold mb-4 text-center">✏️ Edit Task</h2>
+
+      <form method="post">
+
+        <!-- Title -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Task Title</label>
+          <input type="text"
+                 name="title"
+                 class="form-control form-control-lg"
+                 value="{{ task.title }}"
+                 required>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Description</label>
+          <textarea name="description"
+                    class="form-control form-control-lg"
+                    rows="3"
+                    placeholder="Update task details...">{{ task.description }}</textarea>
+        </div>
+
+        <!-- Category -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Category</label>
+          <select name="category_id" class="form-select form-select-lg">
+            <option value="">-- None --</option>
+            {% for cat in categories %}
+              <option value="{{ cat.id }}"
+                {% if task.category_id == cat.id %}selected{% endif %}>
+                {{ cat.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Due Date -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Due Date</label>
+          <input type="date"
+                 name="due_date"
+                 class="form-control form-control-lg"
+                 value="{{ task.due_date }}"
+                 required>
+        </div>
+
+        <!-- Priority -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Priority</label>
+          <select name="priority" class="form-select form-select-lg">
+            <option value="low" {% if task.priority == 'low' %}selected{% endif %}>Low</option>
+            <option value="medium" {% if task.priority == 'medium' %}selected{% endif %}>Medium</option>
+            <option value="high" {% if task.priority == 'high' %}selected{% endif %}>High</option>
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Status</label>
+          <select name="status" class="form-select form-select-lg">
+            <option value="pending" {% if task.status == 'pending' %}selected{% endif %}>Pending</option>
+            <option value="completed" {% if task.status == 'completed' %}selected{% endif %}>Completed</option>
+          </select>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+                class="btn btn-primary btn-lg w-100 mt-2">
+          ✔ Update Task
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

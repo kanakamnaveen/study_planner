@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Calendar View{% endblock %}
+
+{% block content %}
+
+<h1 class="fw-bold text-center mb-4">📅 Calendar View</h1>
+
+<div class="card shadow-lg border-0 rounded-4 p-4">
+
+  <h4 class="fw-semibold mb-3">Upcoming Tasks by Date</h4>
+
+  {% if tasks %}
+    <ul class="list-group">
+
+      {% for task in tasks %}
+      {% set is_today = (task.due_date == current_date) %}
+
+      <li class="list-group-item d-flex justify-content-between align-items-center
+                 {% if is_today %} list-group-item-warning {% endif %}">
+        <div>
+          <h5 class="fw-semibold mb-1">{{ task.due_date }}</h5>
+          <p class="mb-1">{{ task.title }}</p>
+          <small class="text-muted">{{ task.category_name or 'None' }}</small>
+        </div>
+
+        <span class="badge {{ task.badge_class }}">{{ task.badge_label }}</span>
+      </li>
+      {% endfor %}
+
+    </ul>
+
+  {% else %}
+    <p class="text-muted">No upcoming tasks found.</p>
+  {% endif %}
+
+</div>
+
+{% endblock %}

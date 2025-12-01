@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Study Planner{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- Page Title -->
+    <h1 class="fw-bold mb-4 text-center">📊 Dashboard Overview</h1>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 justify-content-center mb-4">
+
+        <!-- Tasks Due Today -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-lg border-0 rounded-4 p-3 text-center">
+                <div class="text-primary fs-1 mb-2">📅</div>
+                <h6 class="text-muted">Tasks Due Today</h6>
+                <div class="display-5 fw-bold">{{ stats.tasks_today }}</div>
+            </div>
+        </div>
+
+        <!-- Overdue Tasks -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-lg border-0 rounded-4 p-3 text-center">
+                <div class="text-danger fs-1 mb-2">⛔</div>
+                <h6 class="text-muted">Overdue Tasks</h6>
+                <div class="display-5 fw-bold text-danger">{{ stats.tasks_overdue }}</div>
+            </div>
+        </div>
+
+        <!-- Total Tasks -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-lg border-0 rounded-4 p-3 text-center">
+                <div class="text-success fs-1 mb-2">📝</div>
+                <h6 class="text-muted">Total Tasks</h6>
+                <div class="display-5 fw-bold">{{ stats.total_tasks }}</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Tasks by Category -->
+    <div class="card shadow-lg border-0 rounded-4 p-4 mb-5">
+        <h3 class="fw-bold mb-3">📁 Tasks by Category</h3>
+
+        {% if stats.by_category %}
+            <ul class="list-group">
+                {% for row in stats.by_category %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>{{ row.category_name }}</span>
+                        <span class="badge bg-primary rounded-pill">
+                            {{ row.count }} task(s)
+                        </span>
+                    </li>
+                {% else %}
+                    <li class="list-group-item">No tasks yet.</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No categories found.</p>
+        {% endif %}
+    </div>
+
+    <!-- Upcoming Tasks -->
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+        <h3 class="fw-bold mb-3">⏳ Upcoming Tasks</h3>
+
+        {% if upcoming_tasks %}
+            <div class="list-group">
+                {% for task in upcoming_tasks %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        
+                        <div>
+                            <h5 class="mb-1 fw-semibold">{{ task.title }}</h5>
+                            <p class="mb-0 text-muted">
+                                📅 Due: {{ task.due_date }} &nbsp;|&nbsp;
+                                📁 {{ task.category_name or 'None' }}
+                            </p>
+                        </div>
+
+                        <div class="text-end">
+                            <span class="badge {{ task.badge_class }} mb-2">
+                                {{ task.badge_label }}
+                            </span>
+                            <br>
+                            <a href="{{ url_for('task.edit_task', task_id=task.id) }}"
+                               class="btn btn-sm btn-outline-primary">
+                               Edit
+                            </a>
+                        </div>
+
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">No upcoming tasks.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

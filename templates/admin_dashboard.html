@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Study Planner{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="fw-bold mb-4 text-center">👑 Admin Dashboard</h1>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-5 justify-content-center">
+
+        <!-- Users -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-lg border-0 rounded-4 p-3 text-center">
+                <h6 class="text-muted mb-1">Total Users</h6>
+                <div class="display-5 fw-bold">{{ summary.total_users }}</div>
+            </div>
+        </div>
+
+        <!-- Tasks -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-lg border-0 rounded-4 p-3 text-center">
+                <h6 class="text-muted mb-1">Total Tasks</h6>
+                <div class="display-5 fw-bold">{{ summary.total_tasks }}</div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-lg border-0 rounded-4 p-3 text-center">
+                <h6 class="text-muted mb-1">Total Categories</h6>
+                <div class="display-5 fw-bold">{{ summary.total_categories }}</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Tasks Table  -->
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+        <h3 class="fw-bold mb-4 text-center">📅 Recent Tasks</h3>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Title</th>
+                        <th>User</th>
+                        <th>Category</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in recent_tasks %}
+                    <tr>
+                        <td class="fw-semibold">{{ task.title }}</td>
+                        <td>{{ task.username }}</td>
+                        <td>{{ task.category_name or 'None' }}</td>
+                        <td>{{ task.due_date }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if task.status == 'completed' %}bg-success
+                                {% elif task.status == 'pending' %}bg-warning text-dark
+                                {% else %}bg-secondary
+                                {% endif %}
+                            ">
+                                {{ task.status|capitalize }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            <em>No tasks found.</em>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

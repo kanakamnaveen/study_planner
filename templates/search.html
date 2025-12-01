@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Search Tasks - Study Planner{% endblock %}
+
+{% block content %}
+
+<h1 class="fw-bold mb-4 text-center">🔍 Search Tasks</h1>
+
+<!-- Search Filters Card -->
+<div class="card shadow-lg border-0 rounded-4 p-4 mb-4">
+
+  <h4 class="fw-semibold mb-3">Filter Options</h4>
+
+  <form method="get" class="row g-3">
+
+    <!-- Title -->
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">Title</label>
+      <input type="text"
+             name="title"
+             class="form-control form-control-lg"
+             placeholder="Enter title..."
+             value="{{ request.args.get('title', '') }}">
+    </div>
+
+    <!-- Category -->
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">Category</label>
+      <select name="category_id" class="form-select form-select-lg">
+        <option value="">-- Any --</option>
+        {% for cat in categories %}
+          <option value="{{ cat.id }}"
+            {% if request.args.get('category_id') == cat.id|string %}selected{% endif %}>
+            {{ cat.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Priority -->
+    <div class="col-md-2">
+      <label class="form-label fw-semibold">Priority</label>
+      <select name="priority" class="form-select form-select-lg">
+        <option value="">Any</option>
+        <option value="low" {% if request.args.get('priority') == 'low' %}selected{% endif %}>Low</option>
+        <option value="medium" {% if request.args.get('priority') == 'medium' %}selected{% endif %}>Medium</option>
+        <option value="high" {% if request.args.get('priority') == 'high' %}selected{% endif %}>High</option>
+      </select>
+    </div>
+
+    <!-- From Date -->
+    <div class="col-md-2">
+      <label class="form-label fw-semibold">From Date</label>
+      <input type="date"
+             name="from_date"
+             class="form-control form-control-lg"
+             value="{{ request.args.get('from_date', '') }}">
+    </div>
+
+    <!-- To Date -->
+    <div class="col-md-2">
+      <label class="form-label fw-semibold">To Date</label>
+      <input type="date"
+             name="to_date"
+             class="form-control form-control-lg"
+             value="{{ request.args.get('to_date', '') }}">
+    </div>
+
+    <!-- Search Button -->
+    <div class="col-12 d-flex justify-content-end">
+      <button type="submit" class="btn btn-primary btn-lg mt-2 px-4">
+        🔎 Search
+      </button>
+    </div>
+
+  </form>
+</div>
+
+<!-- Results Table -->
+<div class="card shadow-lg border-0 rounded-4 p-4">
+
+  <h4 class="fw-semibold mb-3">Search Results</h4>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      
+      <thead class="table-dark">
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Due Date</th>
+          <th>Priority</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for task in tasks %}
+        <tr>
+          <td class="fw-semibold">{{ task.title }}</td>
+          <td>{{ task.category_name or 'None' }}</td>
+          <td>{{ task.due_date }}</td>
+          <td>{{ task.priority|capitalize }}</td>
+          <td>
+            <span class="badge {{ task.badge_class }}">
+              {{ task.badge_label }}
+            </span>
+          </td>
+        </tr>
+
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-center py-4">
+            <em>No tasks found.</em>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Task Details - Study Planner{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-7">
+
+    <div class="card shadow-lg border-0 rounded-4 p-4 mt-3">
+
+      <h2 class="fw-bold text-center mb-4">🗂 Task Details</h2>
+
+      <!-- Title -->
+      <h3 class="fw-semibold mb-3 text-primary text-center">
+        {{ task.title }}
+      </h3>
+
+      <!-- Task Info List -->
+      <ul class="list-group list-group-flush mb-4">
+        
+        <li class="list-group-item d-flex justify-content-between">
+          <strong>Description:</strong>
+          <span>{{ task.description or 'No description' }}</span>
+        </li>
+
+        <li class="list-group-item d-flex justify-content-between">
+          <strong>Category:</strong>
+          <span>{{ task.category_name or 'None' }}</span>
+        </li>
+
+        <li class="list-group-item d-flex justify-content-between">
+          <strong>Due Date:</strong>
+          <span>{{ task.due_date }}</span>
+        </li>
+
+        <li class="list-group-item d-flex justify-content-between">
+          <strong>Priority:</strong>
+          <span class="badge
+            {% if task.priority == 'high' %} bg-danger 
+            {% elif task.priority == 'medium' %} bg-warning text-dark 
+            {% else %} bg-info text-dark {% endif %}">
+            {{ task.priority|capitalize }}
+          </span>
+        </li>
+
+        <li class="list-group-item d-flex justify-content-between">
+          <strong>Status:</strong>
+          <span class="badge 
+            {% if task.status == 'completed' %} bg-success 
+            {% else %} bg-secondary {% endif %}">
+            {{ task.status|capitalize }}
+          </span>
+        </li>
+
+      </ul>
+
+      <!-- Action Buttons -->
+      <div class="d-flex justify-content-between">
+        <a href="{{ url_for('task.edit_task', task_id=task.id) }}"
+           class="btn btn-primary btn-lg">
+          ✏️ Edit Task
+        </a>
+
+        <a href="{{ url_for('task.list_tasks') }}"
+           class="btn btn-secondary btn-lg">
+          ⬅ Back
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

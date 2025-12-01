@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Profile - Study Planner{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+
+    <div class="card shadow-lg border-0 rounded-4 p-4 mt-3">
+
+      <h2 class="fw-bold text-center mb-3">👤 User Profile</h2>
+
+      <!-- User Info -->
+      <div class="mb-4">
+        <p class="fs-5">
+          <strong>Username:</strong> {{ user.username }}
+        </p>
+        <p class="fs-5">
+          <strong>Role:</strong> {{ user.role|capitalize }}
+        </p>
+      </div>
+
+      <!-- Task Stats -->
+      <div class="border-top pt-4">
+
+        <h4 class="fw-semibold mb-3">📊 Task Statistics</h4>
+
+        <ul class="list-group list-group-flush rounded-3">
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Total Tasks</span>
+            <span class="badge bg-primary">{{ counts.total_tasks }}</span>
+          </li>
+
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Pending</span>
+            <span class="badge bg-warning text-dark">{{ counts.pending }}</span>
+          </li>
+
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Completed</span>
+            <span class="badge bg-success">{{ counts.completed }}</span>
+          </li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

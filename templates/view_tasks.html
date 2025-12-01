@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}My Tasks - Study Planner{% endblock %}
+
+{% block content %}
+
+<h1 class="fw-bold mb-4 text-center">📝 My Tasks</h1>
+
+<div class="card shadow-lg border-0 rounded-4 p-4">
+
+  <h4 class="fw-semibold mb-3">Task List</h4>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+
+      <thead class="table-dark">
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Due Date</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for task in tasks %}
+        <tr>
+
+          <!-- Title with link -->
+          <td class="fw-semibold">
+            <a href="{{ url_for('task.task_details', task_id=task.id) }}"
+               class="text-decoration-none text-primary">
+              {{ task.title }}
+            </a>
+          </td>
+
+          <!-- Category -->
+          <td>{{ task.category_name or 'None' }}</td>
+
+          <!-- Due Date -->
+          <td>{{ task.due_date }}</td>
+
+          <!-- Priority -->
+          <td>{{ task.priority|capitalize }}</td>
+
+          <!-- Status Badge -->
+          <td>
+            <span class="badge {{ task.badge_class }}">
+              {{ task.badge_label }}
+            </span>
+          </td>
+
+          <!-- Action Buttons -->
+          <td class="text-end">
+
+            <a href="{{ url_for('task.edit_task', task_id=task.id) }}"
+               class="btn btn-sm btn-outline-primary me-1">
+               ✏️ Edit
+            </a>
+
+            <a href="{{ url_for('task.delete_task', task_id=task.id) }}"
+               class="btn btn-sm btn-outline-danger"
+               onclick="return confirm('Delete this task?');">
+               🗑 Delete
+            </a>
+
+          </td>
+
+        </tr>
+
+        {% else %}
+        <tr>
+          <td colspan="6" class="text-center py-4">
+            <em>No tasks found.</em>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Add Category - Study Planner{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+      <h2 class="mb-4 fw-bold text-center">Add New Category</h2>
+
+      <form method="post" class="mt-3">
+
+        <!-- Category Name -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Name</label>
+          <input type="text" name="name" class="form-control form-control-lg"
+                 placeholder="Enter category name..." required>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Description</label>
+          <textarea name="description" class="form-control form-control-lg"
+                    rows="3" placeholder="Short description (optional)"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 mt-2">
+          ➕ Save Category
+        </button>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
